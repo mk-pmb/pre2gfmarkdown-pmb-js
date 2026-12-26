@@ -19,8 +19,6 @@ jobs:
     strategy:
       matrix:
         node-version:
-          - 16
-          - 20
           - 24
 
     steps:
