@@ -12,6 +12,11 @@ on:
       - '*'
   workflow_dispatch:
 
+
+env:
+  GHCIU_STEPSUMM_RELEASE_TAG: 'rolling/auto-ci-release'
+
+
 jobs:
   job_ci:
     runs-on: ubuntu-latest
@@ -28,7 +33,41 @@ jobs:
           nodejs_version: ${{ matrix.node-version }}
 
       - run: ghciu npm install .
+      - run: >
+          ghciu npm install --save
+          'github:mk-pmb/esbrowserify-pmb-js@experimental'
       - run: ghciu npm test
+
+      - name: 'Add debug files to auto-release'
+        if: '!cancelled()'
+        run: >
+          mkdir --parents -- tmp.release &&
+          zip -qr9 tmp.release/debug_node_modules.zip --
+          node_modules/
+          package.json
+          package-lock.json
+
+      - name: 'Publish auto-release'
+        if: '!cancelled()'
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: True
+          artifactErrorsFailBuild: True
+          artifacts: 'tmp.release/*'
+          body: ''
+          makeLatest: False
+          prerelease: True
+          removeArtifacts: True # Remove old files from release.
+          commit: '${{ github.sha }}'
+          tag: '${{ env.GHCIU_STEPSUMM_RELEASE_TAG }}'
+
+      - name: 'Pack the ghciu logs as an artifact.'
+        if: '!cancelled()'
+        uses: actions/upload-artifact@v6
+        with:
+          name: 'ghciu_logs.${{ env.GHCIU_TRACE_JOB }}'
+          path: .ghciu/logs.local/
+
 
 
 ...
