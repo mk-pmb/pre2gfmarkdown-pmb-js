@@ -1,5 +1,5 @@
 { "name": "pre2gfmarkdown-pmb",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "marked + highlight.js + pre tag finder = drop one script tag into your HTML to replace pre tags with their content rendered as Github-flavored markdown.",
   "keywords": [],
 
@@ -27,17 +27,21 @@
   "dependencies": {
   },
   "devDependencies": {
-    "esbrowserify-pmb": "^0.2.5",
-    "eslint": "^8.13.0",
-    "eslint-config-nodejs-pmb": "^0.3.14",
+    "esbrowserify-pmb": "^0.2.7",
+    "eslint": "^8.57.1",
+    "eslint-config-nodejs-pmb": "^0.3.22",
     "eslint-plugin-json-light-pmb": "^1.0.7",
-    "eslint-plugin-n": "^17.16.2",
+    "eslint-plugin-n": "^18.6.0",
     "getown": "^1.0.2",
     "marked": "^4.0.13",
     "p-fatal": "^0.1.7",
     "pagedown-sanitizer": "^1.0.0"
   },
+  "overrides": {
+    "source-map-resolve": "0.5.0",
+    "terser": "^5.51.4"
+  },
 
 
-  "engines": { "npm": ">=7.0.0", "node": ">=21.0.0" }
+  "engines": { "npm": ">=7.0.0", "node": ">=24.0.0" }
 }
